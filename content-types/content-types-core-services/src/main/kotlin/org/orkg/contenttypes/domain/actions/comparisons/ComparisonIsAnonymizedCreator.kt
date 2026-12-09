@@ -21,7 +21,7 @@ class ComparisonIsAnonymizedCreator(
             singleStatementPropertyCreator.create(
                 contributorId = command.contributorId,
                 subjectId = state.comparisonId!!,
-                predicateId = Predicates.description,
+                predicateId = Predicates.isAnonymized,
                 label = "true",
                 datatype = Literals.XSD.BOOLEAN.prefixedUri,
                 extractionMethod = command.extractionMethod,

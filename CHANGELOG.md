@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Added support for type registry labels when importing RDF.
+  (See [!1553](https://gitlab.com/TIBHannover/orkg/orkg-backend/-/merge_requests/1553))
+### Fixed
+- Fixed comparisons not being marked as anonymized correctly.
+### Deprecated
+- Deprecated `subject_id`, `predicate_id` and `object_id` request fields when updating a statement.
 
 ## [0.103.0] - 2026-11-04
 ### Added

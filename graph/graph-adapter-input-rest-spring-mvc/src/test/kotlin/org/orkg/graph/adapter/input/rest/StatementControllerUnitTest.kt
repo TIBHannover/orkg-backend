@@ -50,6 +50,7 @@ import org.orkg.testing.pageOf
 import org.orkg.testing.spring.MockMvcBaseTest
 import org.orkg.testing.spring.MockMvcExceptionBaseTest.Companion.andExpectErrorStatus
 import org.orkg.testing.spring.MockMvcExceptionBaseTest.Companion.andExpectType
+import org.orkg.testing.spring.restdocs.deprecated
 import org.orkg.testing.spring.restdocs.format
 import org.orkg.testing.spring.restdocs.repeatable
 import org.springframework.beans.factory.annotation.Autowired
@@ -407,6 +408,12 @@ internal class StatementControllerUnitTest : MockMvcBaseTest("statements") {
                     A `PUT` request updates an existing statement with the given parameters.
                     The response will be `204 NO CONTENT` when successful.
                     The updated statement can be retrieved by following the URI in the `Location` header field.
+                    
+                    [WARNING]
+                    ====
+                    Updating the subject, predicate or object of a statement is deprecated.
+                    If you want to change them regardless, please <<statements-delete,delete>> the statement and <<statements-create,create>> a new one instead.
+                    ====
                     """,
                 )
                 pathParameters(
@@ -416,9 +423,9 @@ internal class StatementControllerUnitTest : MockMvcBaseTest("statements") {
                     headerWithName("Location").description("The uri path where the updated statement can be fetched from."),
                 )
                 requestFields<UpdateStatementRequest>(
-                    fieldWithPath("subject_id").description("The updated id of the subject entity of the statement. (optional)").optional(),
-                    fieldWithPath("predicate_id").description("The updated id of the predicate of the statement. (optional)").optional(),
-                    fieldWithPath("object_id").description("The updated id of the object entity of the statement. (optional)").optional(),
+                    fieldWithPath("subject_id").description("The updated id of the subject entity of the statement. (optional)").optional().deprecated(),
+                    fieldWithPath("predicate_id").description("The updated id of the predicate of the statement. (optional)").optional().deprecated(),
+                    fieldWithPath("object_id").description("The updated id of the object entity of the statement. (optional)").optional().deprecated(),
                     fieldWithPath("extraction_method").description("""The method used to extract the statement. Can be one of $allowedExtractionMethodValues. (optional)""").optional(),
                 )
                 throws(

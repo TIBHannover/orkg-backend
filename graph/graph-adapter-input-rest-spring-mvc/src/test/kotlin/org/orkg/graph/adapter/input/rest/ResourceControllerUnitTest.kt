@@ -64,6 +64,7 @@ import org.orkg.testing.pageOf
 import org.orkg.testing.spring.MockMvcBaseTest
 import org.orkg.testing.spring.MockMvcExceptionBaseTest.Companion.andExpectErrorStatus
 import org.orkg.testing.spring.MockMvcExceptionBaseTest.Companion.andExpectType
+import org.orkg.testing.spring.restdocs.deprecated
 import org.orkg.testing.spring.restdocs.format
 import org.orkg.testing.spring.restdocs.repeatable
 import org.orkg.testing.spring.restdocs.type
@@ -371,6 +372,12 @@ internal class ResourceControllerUnitTest : MockMvcBaseTest("resources") {
                     4. If the target visibility is `DELETED` the performing user is not the owner of the resource and not a curator, the return status will be `403 FORBIDDEN`.
                     5. If the target visibility is `DEFAULT` and the original visibility is `DELETED` and the performing user is not the owner of the resource and not a curator, the return status will be `403 FORBIDDEN`.
                     ====
+                    
+                    [WARNING]
+                    ====
+                    Updating the `visibility`, `organization_id` and `observatory_id` is deprecated.
+                    Please use the respective content-type endpoints instead.
+                    ====
                     """,
                 )
                 pathParameters(
@@ -384,9 +391,9 @@ internal class ResourceControllerUnitTest : MockMvcBaseTest("resources") {
                     fieldWithPath("uri").description("The updated resource uri. (optional)").optional(),
                     fieldWithPath("classes[]").description("The classes to which the resource belongs to. (optional)").optional(),
                     fieldWithPath("extraction_method").description("""The method used to extract the resource. Can be one of $allowedExtractionMethodValues. (optional)""").optional(),
-                    fieldWithPath("visibility").description("""Visibility of the resource. Can be one of $allowedVisibilityValues. (optional)""").optional(),
-                    fieldWithPath("organization_id").description("The updated ID of the organization the resource belongs to. (optional)").optional(),
-                    fieldWithPath("observatory_id").description("The updated ID of the observatory the resource belongs to. (optional)").optional(),
+                    fieldWithPath("visibility").description("""Visibility of the resource. Can be one of $allowedVisibilityValues. (optional)""").optional().deprecated(),
+                    fieldWithPath("organization_id").description("The updated ID of the organization the resource belongs to. (optional)").optional().deprecated(),
+                    fieldWithPath("observatory_id").description("The updated ID of the observatory the resource belongs to. (optional)").optional().deprecated(),
                 )
                 throws(
                     ResourceNotFound::class,
